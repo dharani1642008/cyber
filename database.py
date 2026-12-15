@@ -1,7 +1,9 @@
 
 import sqlite3
+import os
 
-DATABASE = "integrity.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "integrity.db")
 
 
 def get_connection():
@@ -16,6 +18,17 @@ def create_database():
     con = get_connection()
     cur = con.cursor()
 
+    # Create users table
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL
+        )
+    """)
+
+    # Create files table if it doesn't exist
     cur.execute("""
         CREATE TABLE IF NOT EXISTS files (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,6 +38,21 @@ def create_database():
         )
     """)
 
+    # Add user_id to existing files table if missing
+    columns = [
+        row["name"]
+        for row in cur.execute(
+            "PRAGMA table_info(files)"
+        ).fetchall()
+    ]
+
+    if "user_id" not in columns:
+        cur.execute("""
+            ALTER TABLE files
+            ADD COLUMN user_id INTEGER REFERENCES users(id)
+        """)
+
+    # Create history table if it doesn't exist
     cur.execute("""
         CREATE TABLE IF NOT EXISTS history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,7 +67,9 @@ def create_database():
     con.commit()
     con.close()
 
+    print("Database upgraded successfully!")
+
 
 if __name__ == "__main__":
     create_database()
-    print("Database created successfully!")
+
