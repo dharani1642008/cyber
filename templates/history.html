@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}History | FileGuard{% endblock %}
+{% block heading %}Verification History{% endblock %}
+
+{% block content %}
+
+<h1>File Verification Records</h1>
+
+<div class="card">
+
+    {% if records %}
+
+    <table>
+
+        <tr>
+            <th>File Name</th>
+            <th>Current Hash</th>
+            <th>Status</th>
+            <th>Checked At</th>
+        </tr>
+
+        {% for record in records %}
+
+        <tr>
+            <td>{{ record.filename }}</td>
+
+            <td class="hash">
+                {{ record.current_hash }}
+            </td>
+
+            <td>
+                <span class="{{ 'green' if record.status == 'Verified' else 'red' }}">
+                    {{ record.status }}
+                </span>
+            </td>
+
+            <td>{{ record.checked_at }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No verification history available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

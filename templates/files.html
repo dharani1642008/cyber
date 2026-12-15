@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Files | FileGuard{% endblock %}
+{% block heading %}My Files{% endblock %}
+
+{% block content %}
+
+<h1>Registered Files</h1>
+
+<div class="card">
+
+    {% if files %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Filename</th>
+            <th>Original SHA-256</th>
+            <th>Registered</th>
+            <th>Verify</th>
+        </tr>
+
+        {% for file in files %}
+
+        <tr>
+            <td>{{ file.id }}</td>
+
+            <td>{{ file.filename }}</td>
+
+            <td class="hash">
+                {{ file.file_hash }}
+            </td>
+
+            <td>{{ file.created_at }}</td>
+
+            <td>
+                <form action="{{ url_for('verify', file_id=file.id) }}"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="file" name="file" required>
+
+                    <button type="submit">Verify</button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No files registered yet. Upload your first file!</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

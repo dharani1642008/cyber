@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | FileGuard{% endblock %}
+{% block heading %}File Integrity Checker{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Protect Your Files</h1>
+    <p>Detect unauthorized file modifications using SHA-256.</p>
+</div>
+
+<div class="card upload-card">
+
+    <h2>Upload Your File</h2>
+
+    <p>Select a file to calculate and save its original hash.</p>
+
+    <form action="{{ url_for('upload') }}"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+            <input type="file" name="file" id="fileInput" required>
+            <p id="fileName">Choose a file from your computer</p>
+        </div>
+
+        <button type="submit">Upload & Save Hash</button>
+
+    </form>
+
+</div>
+
+<div class="info-grid">
+
+    <div class="card">
+        <h3>SHA-256</h3>
+        <p>Cryptographic hash generation</p>
+    </div>
+
+    <div class="card">
+        <h3>Integrity Detection</h3>
+        <p>Detect file content changes</p>
+    </div>
+
+    <div class="card">
+        <h3>Verification History</h3>
+        <p>View previous verification results</p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FileGuard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Security Overview</h1>
+
+<div class="stats">
+
+    <div class="card">
+        <h2>{{ total }}</h2>
+        <p>Total Files</p>
+    </div>
+
+    <div class="card">
+        <h2 class="green">{{ verified }}</h2>
+        <p>Successful Verifications</p>
+    </div>
+
+    <div class="card">
+        <h2 class="red">{{ modified }}</h2>
+        <p>Modified Detection Events</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Recent Activity</h2>
+
+    {% if recent %}
+
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        {% for item in recent %}
+        <tr>
+            <td>{{ item.filename }}</td>
+
+            <td>
+                <span class="{{ 'green' if item.status == 'Verified' else 'red' }}">
+                    {{ item.status }}
+                </span>
+            </td>
+
+            <td>{{ item.checked_at }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+        <p>No verification activity yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
